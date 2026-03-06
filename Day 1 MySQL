@@ -1,0 +1,28 @@
+CREATE DATABASE MyDB;
+→ Creates a new empty database called MyDB.
+(This is the standard way to create one.)
+SQLUSE MyDB;
+→ Switches your current session to work inside MyDB.
+(From now on, any table commands like CREATE TABLE will happen inside this database.)
+SQLDROP DATABASE MyDB;
+→ Completely deletes the database MyDB and everything inside it (tables, data, etc.).
+Careful: This is irreversible — no recycle bin!
+SQLCREATE DATABASE MyDB;
+USE MyDB;
+→ You recreated it and switched back to it. Good practice to recreate after dropping.
+SQLALTER DATABASE MyDB READ ONLY = 1;
+→ Sets the entire database to read-only mode.
+After this:
+
+You can still SELECT (read) data
+But INSERT, UPDATE, DELETE, CREATE TABLE, DROP TABLE, ALTER TABLE, etc. will be blocked for normal users.
+→ Very useful in real life for protecting a database during migration, backup, or when making it a reporting/reference copy.
+
+SQLDROP DATABASE MyDB;
+→ Tries to delete it... but this will fail if the database is still READ ONLY = 1 (because DROP DATABASE is a modification).
+You probably saw an error like:
+ERROR 1290 (HY000): The MySQL server is running with the --read-only option... or similar.
+(MySQL protects read-only databases from being dropped.)
+SQLALTER DATABASE MyDB READ ONLY =0;
+→ Turns read-only off again (back to normal read-write mode).
+After this, DROP would work again.
